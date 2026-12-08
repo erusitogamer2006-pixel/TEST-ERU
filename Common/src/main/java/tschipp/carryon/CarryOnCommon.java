@@ -16,8 +16,13 @@ import tschipp.carryon.common.carry.PlacementHandler;
 import tschipp.carryon.common.command.CommandCarryOn;
 import tschipp.carryon.config.ConfigLoader;
 import tschipp.carryon.networking.clientbound.ClientboundStartRidingPacket;
+import tschipp.carryon.networking.clientbound.ClientboundEscapeMinigamePacket;
+import tschipp.carryon.networking.clientbound.ClientboundEscapeSettingsPacket;
+import tschipp.carryon.networking.clientbound.ClientboundEscapeVignettePacket;
 import tschipp.carryon.networking.clientbound.ClientboundSyncScriptsPacket;
 import tschipp.carryon.networking.serverbound.ServerboundCarryKeyPressedPacket;
+import tschipp.carryon.networking.serverbound.ServerboundEscapeResultPacket;
+import tschipp.carryon.networking.serverbound.ServerboundEscapeSettingsPacket;
 import tschipp.carryon.platform.Services;
 
 public class CarryOnCommon
@@ -31,6 +36,25 @@ public class CarryOnCommon
 				ServerboundCarryKeyPressedPacket::toBytes,
 				ServerboundCarryKeyPressedPacket::new,
 				ServerboundCarryKeyPressedPacket::handle
+		);
+
+		// Carry Escape minigame
+		Services.PLATFORM.registerServerboundPacket(
+				Constants.PACKET_ID_ESCAPE_RESULT,
+				3,
+				ServerboundEscapeResultPacket.class,
+				ServerboundEscapeResultPacket::toBytes,
+				ServerboundEscapeResultPacket::new,
+				ServerboundEscapeResultPacket::handle
+		);
+
+		Services.PLATFORM.registerServerboundPacket(
+				Constants.PACKET_ID_ESCAPE_SET_SETTINGS,
+				4,
+				ServerboundEscapeSettingsPacket.class,
+				ServerboundEscapeSettingsPacket::toBytes,
+				ServerboundEscapeSettingsPacket::new,
+				ServerboundEscapeSettingsPacket::handle
 		);
 	}
 
@@ -52,6 +76,34 @@ public class CarryOnCommon
 				ClientboundSyncScriptsPacket::toBytes,
 				ClientboundSyncScriptsPacket::new,
 				ClientboundSyncScriptsPacket::handle
+		);
+
+		// Carry Escape minigame
+		Services.PLATFORM.registerClientboundPacket(
+				Constants.PACKET_ID_ESCAPE_MINIGAME,
+				5,
+				ClientboundEscapeMinigamePacket.class,
+				ClientboundEscapeMinigamePacket::toBytes,
+				ClientboundEscapeMinigamePacket::new,
+				ClientboundEscapeMinigamePacket::handle
+		);
+
+		Services.PLATFORM.registerClientboundPacket(
+				Constants.PACKET_ID_ESCAPE_VIGNETTE,
+				6,
+				ClientboundEscapeVignettePacket.class,
+				ClientboundEscapeVignettePacket::toBytes,
+				ClientboundEscapeVignettePacket::new,
+				ClientboundEscapeVignettePacket::handle
+		);
+
+		Services.PLATFORM.registerClientboundPacket(
+				Constants.PACKET_ID_ESCAPE_SETTINGS_SYNC,
+				7,
+				ClientboundEscapeSettingsPacket.class,
+				ClientboundEscapeSettingsPacket::toBytes,
+				ClientboundEscapeSettingsPacket::new,
+				ClientboundEscapeSettingsPacket::handle
 		);
 	}
 

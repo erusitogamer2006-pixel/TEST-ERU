@@ -20,4 +20,6 @@ pluginManagement {
 }
 
 rootProject.name = 'CarryOn'
-include("Common", "Fabric", "Forge")
+// Fabric is turned off: this copy is only built for Forge (the escape minigame is Forge-only).
+// To build Fabric again, change the line below to: include("Common", "Fabric", "Forge")
+include("Common", "Forge")

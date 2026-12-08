@@ -9,6 +9,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 import tschipp.carryon.config.forge.ConfigLoaderImpl;
+import tschipp.carryon.escape.EscapeManager;
 
 @Mod(Constants.MOD_ID)
 @EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -27,11 +28,14 @@ public class CarryOnForge {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
 
         ConfigLoaderImpl.initialize();
+
+        // Turn on the Carry Escape minigame (see the tschipp.carryon.escape package)
+        EscapeManager.enabled = true;
     }
 
     private void setup(final FMLCommonSetupEvent event)
     {
-        network = NetworkRegistry.newSimpleChannel(new ResourceLocation(Constants.MOD_ID, "carryonpackets"), () -> "1.0", "1.0"::equals, "1.0"::equals);
+        network = NetworkRegistry.newSimpleChannel(new ResourceLocation(Constants.MOD_ID, "carryonpackets"), () -> "1.0-escape", "1.0-escape"::equals, "1.0-escape"::equals);
 
         CarryOnCommon.registerServerPackets();
         CarryOnCommon.registerClientPackets();

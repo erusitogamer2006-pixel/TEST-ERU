@@ -18,4 +18,11 @@ public class Constants {
 	public static final ResourceLocation PACKET_ID_START_RIDING =  new ResourceLocation(Constants.MOD_ID, "start_riding");
 	public static final ResourceLocation PACKET_ID_SYNC_SCRIPTS =  new ResourceLocation(Constants.MOD_ID, "sync_scripts");
 
+	// Carry Escape minigame packets
+	public static final ResourceLocation PACKET_ID_ESCAPE_RESULT =  new ResourceLocation(Constants.MOD_ID, "escape_result");
+	public static final ResourceLocation PACKET_ID_ESCAPE_SET_SETTINGS =  new ResourceLocation(Constants.MOD_ID, "escape_set_settings");
+	public static final ResourceLocation PACKET_ID_ESCAPE_MINIGAME =  new ResourceLocation(Constants.MOD_ID, "escape_minigame");
+	public static final ResourceLocation PACKET_ID_ESCAPE_VIGNETTE =  new ResourceLocation(Constants.MOD_ID, "escape_vignette");
+	public static final ResourceLocation PACKET_ID_ESCAPE_SETTINGS_SYNC =  new ResourceLocation(Constants.MOD_ID, "escape_settings_sync");
+
 }
